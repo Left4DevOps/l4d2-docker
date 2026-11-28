@@ -13,14 +13,17 @@ docker run -it --name l4d2 \
 left4devops/l4d2
 ```
 
-If you started your container with `-it` arguments, you can also access the game server console using 
+## Server Console
+
+If you started your container with `-it` arguments, you can type to interact with the game's console. If the container
+is running in daemon mode (`-d`) you can also reconnect using  
 ```shell
 docker attach l4d2
 ```
 If nothing is currently happening, you will see a blank screen, but you will be able to type in commands like `status`.
 
-Pressing `ctrl + c` will quit the running server, so if you want to leave the leave container without exiting, press
-`ctrl + p` then `ctrl + q` in short succession.
+Pressing `ctrl + c` will exit the console, but also quit the running server, so if you want to leave the leave container
+without exiting, press `ctrl + p` then `ctrl + q` in short succession.
 
 ## Networking 
 > [!IMPORTANT]
@@ -93,7 +96,7 @@ left4devops/l4d2
 ### Workshop Addons
 You can now sync the server with a workshop item or collection for L4D2. This requires:
 * a `STEAM_USER` of someone who owns the game. You can either be prompted for your password and MFA token, or mount a 
-* config.vdf file
+**config.vdf** file
 * the `WORKSHOP_ITEM` containing the public item or collection you want to download
 
 e.g. If you wanted to download [Cold Front](https://steamcommunity.com/workshop/filedetails/?id=3135470026) you would 
