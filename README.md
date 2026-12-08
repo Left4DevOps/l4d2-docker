@@ -65,6 +65,31 @@ There are a couple of ways you can achieve this:
 * You can also open the Server Browser from steam under **View** > **Game Servers**.
 * Servers on your LAN will be shown as Steam Group servers automatically
 
+### Join password
+
+L4D2's own `sv_password` does not work ([Valve issue #3416](https://github.com/ValveSoftware/Source-1-Games/issues/3416)).
+Depending on the setup, the server either ignores the password and lets everyone in, or the player's game hangs at the
+password prompt. Leave `sv_password` empty.
+
+To password protect an L4D2 server, you can use the [L4D2 Join Password](https://github.com/2hours-gg/l4d2-join-password)
+SourceMod plugin. Install Metamod:Source and SourceMod into your mounted `addons` directory (see
+[Custom Addons](#custom-addons)), copy in the `addons/sourcemod` folder from the plugin's\n[release zip](https://github.com/2hours-gg/l4d2-join-password/releases/latest), then set the password in a mounted
+`server.cfg`:
+
+```
+sv_password ""
+sv_allow_lobby_connect_only 0
+sm_join_password "yourpassword"
+```
+
+Players then join from the Developer Console with:
+
+```
+setinfo pw yourpassword ; connect [ip:port]
+```
+
+Anyone with no password or a wrong one is kicked with a message showing that command.
+
 ## Custom Addons
 
 If you wanted to play a custom campaign on your server, or include sourcemod, you can mount a directory with any custom
